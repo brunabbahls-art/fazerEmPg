@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const OrganizerSchema = new mongoose.Schema(
     {
-        _Id: {
+        userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true,
@@ -11,22 +11,10 @@ const OrganizerSchema = new mongoose.Schema(
         nomeOrganizacao: {
             type: String,
             required: true,
-            trim: true
         },
         descricao: {
             type: String,
             required: true,
-            trim: true
-        },
-        password: {
-            type: String,
-            required: true,
-            select: false
-        },
-        telefone: {
-            type: String,
-            trim: true,
-            unique: true
         },
         ativo: {
             type: Boolean,
@@ -34,7 +22,7 @@ const OrganizerSchema = new mongoose.Schema(
         }
     },
     {
-        collection: "organizer",
+        collection: "organizers",
         timestamps: true,
     }
 )

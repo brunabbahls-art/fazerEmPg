@@ -1,4 +1,4 @@
-import userService from "../services/userService.js"
+import usersService from "../services/userService.js"
 
 const getMe = async (req, res, next) => {
     try {

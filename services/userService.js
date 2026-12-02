@@ -11,12 +11,10 @@ const updateMe = async (userId, data) => {
             _id: { $ne: userId }
         })
 
-
         if (emailExists) {
             throw new Error("Já existe um usuário com este email")
         }
     }
-
 
     const user = await User.findByIdAndUpdate(userId, data, {
         new: true,

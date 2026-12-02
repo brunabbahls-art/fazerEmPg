@@ -1,10 +1,14 @@
 import express from "express";
 import dotenv from "dotenv";
-//import cors from "cors";
+import cors from "cors";
 
 import connectDB from "./config/db.js";
 
-import userRoutes from './routes/userRoutes.js';
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import organizersRoutes from "./routes/organizersRoutes.js"
+import categorieRoutes from "./routes/categorieRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -21,7 +25,10 @@ app.get("/health", (req, res) => {
     });
 });
 
+app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
+app.use("/organizers", organizersRoutes);
+app.use("/categories", categorieRoutes)
 
 app.use((error, req, res, next) => {
     console.error(error.message);

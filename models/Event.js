@@ -1,7 +1,6 @@
 import { ObjectId } from "mongodb";
 import mongoose from "mongoose";
 
-
 const EventSchema = new mongoose.Schema(
     {
         _Id: {
@@ -28,20 +27,41 @@ const EventSchema = new mongoose.Schema(
         local: {
             type: String,
             trim: true,
-            unique: true
+            unique: true,
+            required: true
         },
 
         preco: {
             type: Number,
             required: true
         },
+        cetegoriaId: {
+            type: ObjectId,
+            required: true
+        },
+        organizerId: {
+            type: ObjectId,
+            required: true
+        },
         ativo: {
             type: Boolean,
             default: true
+        },
+        linkIngresso: {
+            type: String,
+        },
+        createdAt: {
+            type: Date,
+            required: true
+        },
+        updatedAt: {
+            type: Date,
+            required:true
         }
+
     },
     {
-        collection: "organizer",
+        collection: "events",
         timestamps: true,
     }
 )

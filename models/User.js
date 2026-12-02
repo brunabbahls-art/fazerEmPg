@@ -2,12 +2,6 @@ import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema(
     {
-        _Id: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
-            required: true,
-            unique: true
-        },
         nome: {
             type: String,
             required: true,
@@ -35,7 +29,6 @@ const UserSchema = new mongoose.Schema(
             enum: ["user", "organizer", "admin"],
             default: "user"
         },
-
         ativo: {
             type: Boolean,
             default: true
@@ -45,6 +38,6 @@ const UserSchema = new mongoose.Schema(
         collection: "users",
         timestamps: true,
     }
-)
+);
 
-export default mongoose.model("User", UserSchema)
+export default mongoose.model("User", UserSchema);
