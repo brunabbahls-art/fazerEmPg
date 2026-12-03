@@ -8,6 +8,7 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import organizersRoutes from "./routes/organizersRoutes.js"
 import categorieRoutes from "./routes/categorieRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js"
 
 dotenv.config();
 
@@ -28,7 +29,8 @@ app.get("/health", (req, res) => {
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/organizers", organizersRoutes);
-app.use("/categories", categorieRoutes)
+app.use("/categories", categorieRoutes);
+app.use("/events", eventRoutes);
 
 app.use((error, req, res, next) => {
     console.error(error.message);

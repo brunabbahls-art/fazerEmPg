@@ -2,12 +2,35 @@ import express from "express"
 import authMiddleware from "../middlewares/authMiddleware.js"
 import adminMiddleware from "../middlewares/adminMiddleware.js"
 import categoriesController from "../controllers/categoriesController.js"
+import organizerMiddleware from "../middlewares/organizerMiddleware.js"
 
 const router = express.Router()
 
 router.post(
     "/",
-    authMiddleware, categoriesController.createCategorie
+    authMiddleware, adminMiddleware, categoriesController.createCategorie
 )
 
-export default router
+router.get(
+    "/",
+    authMiddleware, categoriesController.getAllCategorires
+)
+
+router.get(
+    "/:nome",
+    authMiddleware, categoriesController.searchCategorieNames
+)
+
+router.put(
+    "/:id",
+    authMiddleware, adminMiddleware, organizerMiddleware, categoriesController.updateCategorie
+)
+
+
+router.delete(
+    "/:id",
+    authMiddleware, adminMiddleware, categoriesController.deleteCategorie
+)
+
+
+export default router 

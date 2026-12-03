@@ -2,12 +2,13 @@ import express from "express"
 import authMiddleware from "../middlewares/authMiddleware.js"
 import adminMiddleware from "../middlewares/adminMiddleware.js"
 import organizersController from "../controllers/organizersController.js"
+import organizerMiddleware from "../middlewares/organizerMiddleware.js"
 
 const router = express.Router()
 
 router.post(
     "/",
-    authMiddleware, organizersController.createOrganizer
+    authMiddleware, adminMiddleware, organizersController.createOrganizer
 )
 
 router.get(
@@ -23,12 +24,12 @@ router.get(
 
 router.put(
     "/:id",
-    authMiddleware, organizersController.updateOrganizer
+    authMiddleware, organizerMiddleware, adminMiddleware, organizersController.updateOrganizer
 )
 
 router.delete(
     "/:id",
-    authMiddleware, organizersController.deleteOrganizer
+    authMiddleware, adminMiddleware, organizerMiddleware, organizersController.deleteOrganizer
 )
 
 export default router;

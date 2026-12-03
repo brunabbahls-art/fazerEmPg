@@ -3,61 +3,44 @@ import mongoose from "mongoose";
 
 const EventSchema = new mongoose.Schema(
     {
-        _Id: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
-            required: true,
-            unique: true
-        },
-        nome: {
+        nomeEvento: {
             type: String,
             required: true,
-            trim: true
+            unique: true
         },
         descricao: {
             type: String,
             required: true,
-            trim: true
         },
         horario: {
             type: String,
             required: true,
-            select: false
         },
         local: {
             type: String,
             trim: true,
-            unique: true,
-            required: true
         },
 
         preco: {
-            type: Number,
+            type: String,
             required: true
         },
-        cetegoriaId: {
-            type: ObjectId,
+        nomeCategoria: {
+            type: String,
             required: true
         },
         organizerId: {
             type: ObjectId,
-            required: true
+            required: true,
+            ref: "Organizer"
+        },
+        linkIngresso: {
+            type: String,
         },
         ativo: {
             type: Boolean,
             default: true
         },
-        linkIngresso: {
-            type: String,
-        },
-        createdAt: {
-            type: Date,
-            required: true
-        },
-        updatedAt: {
-            type: Date,
-            required:true
-        }
 
     },
     {

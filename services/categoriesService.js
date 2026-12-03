@@ -1,6 +1,7 @@
 import User from "../models/User.js"
 import Categorie from "../models/Categorie.js";
 import bcrypt from "bcryptjs";
+import categoriesController from "../controllers/categoriesController.js";
 
 const createCategorie = async (data) => {
     const { nomeCategoria, descricao} = data
@@ -34,6 +35,56 @@ const createCategorie = async (data) => {
 }
 
 
+const getAllCategorires = async () => {
+    return Categorie.find()
+}
+
+const searchCategorieNames = async (nome) => {
+    const categorie = await Categorie.find({
+        nome
+    })
+    if (!categorie) {
+        const error = new Error("Categoria não encontrada")
+        error.statusCode = 404
+        throw error
+    }
+
+    return categorie
+}
+
+
+
+const updateCategorie = async (id, data) => {
+    const categorie = await Categorie.findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true
+    })
+
+    if (!categorie) {
+        const error = new Error("Categoria não encontrada")
+        error.statusCode = 404
+        throw error
+    }
+
+    return categorie
+}
+
+const deleteCategorie = async (id) => {
+    const categorie = await Categorie.findByIdAndDelete(id)
+
+    if (!categorie) {
+        const error = new Error("Categoria não encontrada")
+        error.statusCode = 404
+        throw error
+    }
+
+    return categorie
+}
+
 export default {
-    createCategorie
+    createCategorie,
+    getAllCategorires,
+    searchCategorieNames,
+    updateCategorie,
+    deleteCategorie
 }
