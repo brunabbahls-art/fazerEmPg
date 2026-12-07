@@ -19,11 +19,7 @@ const UserSchema = new mongoose.Schema(
             required: true,
             select: false
         },
-        telefone: {
-            type: String,
-            trim: true,
-            unique: true
-        },
+       
         role: {
             type: String,
             enum: ["user", "organizer", "admin"],

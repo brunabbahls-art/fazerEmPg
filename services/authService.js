@@ -3,9 +3,9 @@ import jwt from "jsonwebtoken"
 import User from "../models/User.js"
 
 const register = async (data) => {
-    const { nome, email, password, telefone, role } = data
+    const { nome, email, password, role } = data
 
-    if (!nome || !email || !password|| !telefone) {
+    if (!nome || !email || !password ) {
         throw new Error("Nome, email e senha são obrigatórios")
     }
 
@@ -21,7 +21,6 @@ const register = async (data) => {
         nome,
         email,
         password: hashedPassword,
-        telefone,
         role: role || "user",
         ativo: true
 
@@ -65,11 +64,10 @@ const login = async (data) => {
     )
 
     return {
-        user:{
+        user: {
             _id: user._id,
             nome: user.nome,
             email: user.email,
-            telefone: user.telefone,
             role: user.role,
             ativo: user.ativo,
         },
