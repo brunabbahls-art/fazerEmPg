@@ -59,12 +59,13 @@ const updateOrganizer = async (req, res, next) => {
 
 const updateOrganizerUser = async (req, res, next) => {
     try {
-        const organizer = await organizersService.updateOrganizerUser(req.body)
+        const organizer = await organizersService.updateOrganizerUser(req.params.id)
 
         res.status(200).json({
             message: "Organizador atualizado para usuário com sucesso",
             data: organizer,
         })
+
     } catch (error) {
         next(error)
     }
