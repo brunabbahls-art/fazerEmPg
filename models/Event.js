@@ -29,11 +29,6 @@ const EventSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-        organizerId: {
-            type: ObjectId,
-            required: true,
-            ref: "Organizer"
-        },
         linkIngresso: {
             type: String,
         },
