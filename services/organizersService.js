@@ -78,6 +78,23 @@ const updateOrganizer = async (id, data) => {
     return organizer
 }
 
+
+const updateOrganizerUser = async (id, data) => {
+    const { Organizer } = data
+    const organizer = await Organizer.findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true,
+    })
+
+    if (!organizer) {
+        const error = new Error("Organizador não encontrado")
+        error.statusCode = 404
+        throw error
+    }
+
+    return organizer
+}
+
 const deleteOrganizer = async (id) => {
     const organizer = await Organizer.findByIdAndDelete(id)
 

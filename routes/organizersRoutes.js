@@ -27,6 +27,11 @@ router.put(
     authMiddleware, organizerMiddleware, adminMiddleware, organizersController.updateOrganizer
 )
 
+router.patch(
+    "/:id",
+    authMiddleware, adminMiddleware, organizersController.updateOrganizerUser
+)
+
 router.delete(
     "/:id",
     authMiddleware, adminMiddleware, organizerMiddleware, organizersController.deleteOrganizer
