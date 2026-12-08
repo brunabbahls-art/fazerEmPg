@@ -22,7 +22,7 @@ const createOrganizer = async (data) => {
 
     console.log(user._id)
 
-    const organizerExists = await Organizer.findOne(user._id)
+    const organizerExists = await Organizer.findOne({userId: user._id})
 
     if (organizerExists) {
         const error = new Error("O nome já foi utilizado")
