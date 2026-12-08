@@ -59,8 +59,7 @@ const updateOrganizer = async (req, res, next) => {
 
 const updateOrganizerUser = async (req, res, next) => {
     try {
-        const organizer = await organizersService.updateOrganizerUser(req.params.id,
-            req.body)
+        const organizer = await organizersService.updateOrganizerUser(req.body)
 
         res.status(200).json({
             message: "Organizador atualizado para usuário com sucesso",
@@ -90,5 +89,6 @@ export default {
     getAllOrganizers,
     getOrganizerById,
     updateOrganizer,
+    updateOrganizerUser,
     deleteOrganizer
 }

@@ -79,12 +79,24 @@ const updateOrganizer = async (id, data) => {
 }
 
 
-const updateOrganizerUser = async (id, data) => {
-    const { Organizer } = data
-    const organizer = await Organizer.findByIdAndUpdate(id, data, {
-        new: true,
-        runValidators: true,
-    })
+const updateOrganizerUser = async (data) => {
+    const { email } = data
+
+    if (!email) {
+        const error = new Error("O email é obrigatório")
+        error.statusCode = 400
+        throw error
+    }
+
+    const user = await User.findOne({ email: email.trim().toLowerCase() })
+
+    if (!user) {
+        const error = new Error("Usuario nao encontrado")
+        error.statusCode = 404
+        throw error
+    }
+
+    const organizer = await Organizer.findOne({ userId: user._id })
 
     if (!organizer) {
         const error = new Error("Organizador não encontrado")
@@ -92,7 +104,20 @@ const updateOrganizerUser = async (id, data) => {
         throw error
     }
 
-    return organizer
+    await User.findByIdAndUpdate(
+        user._id,
+        { role: "user" },
+        { new: true, runValidators: true }
+    )
+
+    await Organizer.findByIdAndDelete(organizer._id)
+
+    return {
+        _id: organizer._id,
+        userId: user._id,
+        email: user.email,
+        role: "user"
+    }
 }
 
 const deleteOrganizer = async (id) => {
