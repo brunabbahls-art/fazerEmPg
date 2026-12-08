@@ -15,7 +15,7 @@ const getMe = async (req, res, next) => {
 
 const updateMe = async (req, res, next) => {
     try {
-        const user = await userService.updateMe(req.user._id, req.body)
+        const user = await usersService.updateMe(req.user._id, req.body)
 
         res.status(200).json({
             message: "Perfil atualizado com sucesso",
@@ -26,18 +26,20 @@ const updateMe = async (req, res, next) => {
         next(error)
     }
 }
+
 const getUsers = async (req, res, next) => {
     try {
-        const users = await userService.getUsers();
-
-        return res.status(200).json({
+        const user = await usersService.getUsers()
+        
+        res.status(200).json({
             message: "Usuarios encontrados com sucesso",
-            data: users,
-        });
+            data: user
+        })
     } catch (error) {
-        return next(error);
+        next(error)
     }
-};
+}
+
 export default {
     getMe,
     updateMe,
