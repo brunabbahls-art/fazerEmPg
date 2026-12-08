@@ -136,5 +136,6 @@ export default {
     createOrganizer,
     getAllOrganizers,
     updateOrganizer,
+    updateOrganizerUser,
     deleteOrganizer
 }
