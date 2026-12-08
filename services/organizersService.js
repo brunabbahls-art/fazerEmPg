@@ -4,26 +4,36 @@ import bcrypt from "bcryptjs";
 
 
 const createOrganizer = async (data) => {
-    const { userId, nomeOrganizacao, descricao } = data
+    const { nomeOrganizacao, descricao } = data
 
     if (!nomeOrganizacao || !descricao) {
-        const error = new Error("O nome e o email são obrigatórios")
+        const error = new Error("Todos são obrigatórios")
         error.statuscode = 400
         throw error
     }
 
-    const organizerExists = await Organizer.findOne({ userId })
+    const user = await User.findOne({nome: nomeOrganizacao})
 
-    if (organizerExists) {
-        const error = new Error("O id já foi utilizado")
+    if (!user) {
+        const error = new Error("Usuario nao encontrado")
         error.statusCode = 400
         throw error
     }
 
-    const user = await User.findByIdAndUpdate(userId, { role: "organizer" })
+    console.log(user._id)
+
+    const organizerExists = await Organizer.findOne(user._id)
+
+    if (organizerExists) {
+        const error = new Error("O nome já foi utilizado")
+        error.statusCode = 400
+        throw error
+    }
+
+    const userUpdate = await User.findByIdAndUpdate(user._id, { role: "organizer" })
 
     const organizer = await Organizer.create({
-        userId: userId,
+        userId: user._id,
         nomeOrganizacao,
         descricao,
         ativo: true

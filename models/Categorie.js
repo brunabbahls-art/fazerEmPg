@@ -6,12 +6,10 @@ const CategorieSchema = new mongoose.Schema(
         nomeCategoria: {
             type: String,
             required: true,
-            trim: true
         },
         descricao: {
             type: String,
             required: true,
-            trim: true
         },
         ativo: {
             type: Boolean,
@@ -26,4 +24,3 @@ const CategorieSchema = new mongoose.Schema(
 )
 
 export default mongoose.model("Categorie", CategorieSchema)
-  
