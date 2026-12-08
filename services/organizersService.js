@@ -4,15 +4,15 @@ import bcrypt from "bcryptjs";
 
 
 const createOrganizer = async (data) => {
-    const { nomeOrganizacao, descricao } = data
+    const { email, nomeOrganizacao, descricao } = data
 
-    if (!nomeOrganizacao || !descricao) {
+    if (!email || !nomeOrganizacao || !descricao) {
         const error = new Error("Todos são obrigatórios")
         error.statuscode = 400
         throw error
     }
 
-    const user = await User.findOne({nome: nomeOrganizacao})
+    const user = await User.findOne({ email })
 
     if (!user) {
         const error = new Error("Usuario nao encontrado")
@@ -40,7 +40,7 @@ const createOrganizer = async (data) => {
     })
 
     return Organizer.findById(organizer._id)
-        .populate("userId", " nome nomeOrganizacao telefone role")
+        .populate("userId", " email nomeOrganizacao role")
 }
 
 
