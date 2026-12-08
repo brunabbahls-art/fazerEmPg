@@ -81,7 +81,7 @@ const updateOrganizer = async (id, data) => {
 
 const updateOrganizerUser = async (userId) => {
 
-    const user = await User.findOne({ userId: userId })
+    const user = await User.findById(userId)
 
     if (!user) {
         const error = new Error("Usuario nao encontrado")
