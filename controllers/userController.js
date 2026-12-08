@@ -26,20 +26,18 @@ const updateMe = async (req, res, next) => {
         next(error)
     }
 }
-
 const getUsers = async (req, res, next) => {
     try {
-        const user = await userService.getUsers()
-        
-        res.status(200).json({
-            message: "Usuarios encontrados com sucesso",
-            data: user
-        })
-    } catch (error) {
-        next(error)
-    }
-}
+        const users = await userService.getUsers();
 
+        return res.status(200).json({
+            message: "Usuarios encontrados com sucesso",
+            data: users,
+        });
+    } catch (error) {
+        return next(error);
+    }
+};
 export default {
     getMe,
     updateMe,
