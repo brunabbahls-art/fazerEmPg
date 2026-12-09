@@ -3,10 +3,10 @@ import Event from "../models/Event.js";
 import bcrypt from "bcryptjs";
 
 const createEvent = async (data) => {
-    const { nomeEvento, descricao, horario, local, preco, nomeCategoria, linkIngresso} = data
+    const { nomeEvento, descricao, horario, local, preco, nomeCategoria, linkIngresso, dia} = data
     
 
-    if (!nomeEvento || !descricao || !horario || !local || preco === undefined || !nomeCategoria ) {
+    if (!nomeEvento || !descricao || !horario || !local || preco === undefined || !nomeCategoria || !dia) {
         const error = new Error("Todos os campos são obrigatório ")
         error.statuscode = 400
         throw error
@@ -27,6 +27,7 @@ const createEvent = async (data) => {
         local, 
         preco,
         nomeCategoria,
+        dia,
         linkIngresso
     })
 
@@ -38,6 +39,7 @@ const createEvent = async (data) => {
         local: event.local,
         preco: event.preco,
         nomeCategoria: event.nomeCategoria,
+        dia: event.dia,
         linkIngresso: event.linkIngresso
     }
 

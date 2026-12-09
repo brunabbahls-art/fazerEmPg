@@ -32,6 +32,9 @@ const EventSchema = new mongoose.Schema(
         linkIngresso: {
             type: String,
         },
+        dia: {
+            type: Date
+        },
         ativo: {
             type: Boolean,
             default: true
