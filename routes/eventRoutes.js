@@ -3,6 +3,7 @@ import authMiddleware from "../middlewares/authMiddleware.js"
 import adminMiddleware from "../middlewares/adminMiddleware.js"
 import eventsController from "../controllers/eventsController.js"
 import organizerMiddleware from "../middlewares/organizerMiddleware.js"
+import roleMiddleware from "../middlewares/roleMiddleware.js"
 
 const router = express.Router()
 
@@ -25,12 +26,12 @@ router.get(
 
 router.put(
     "/:id",
-    authMiddleware, adminMiddleware, organizerMiddleware, eventsController.updateEvent
+    authMiddleware, roleMiddleware, eventsController.updateEvent
 )
 
 router.delete(
     "/:id",
-    authMiddleware, adminMiddleware, organizerMiddleware, eventsController.deleteEvent
+    authMiddleware, roleMiddleware, eventsController.deleteEvent
 )
 
 

@@ -3,6 +3,7 @@ import authMiddleware from "../middlewares/authMiddleware.js"
 import adminMiddleware from "../middlewares/adminMiddleware.js"
 import categoriesController from "../controllers/categoriesController.js"
 import organizerMiddleware from "../middlewares/organizerMiddleware.js"
+import roleMiddleware from "../middlewares/roleMiddleware.js"
 
 const router = express.Router()
 
@@ -23,7 +24,7 @@ router.get(
 
 router.put(
     "/:id",
-    authMiddleware, adminMiddleware, organizerMiddleware, categoriesController.updateCategorie
+    authMiddleware, roleMiddleware, categoriesController.updateCategorie
 )
 
 

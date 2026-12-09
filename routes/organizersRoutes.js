@@ -3,6 +3,7 @@ import authMiddleware from "../middlewares/authMiddleware.js"
 import adminMiddleware from "../middlewares/adminMiddleware.js"
 import organizersController from "../controllers/organizersController.js"
 import organizerMiddleware from "../middlewares/organizerMiddleware.js"
+import roleMiddleware from "../middlewares/roleMiddleware.js"
 
 const router = express.Router()
 
@@ -24,7 +25,7 @@ router.get(
 
 router.put(
     "/:id",
-    authMiddleware, organizerMiddleware, adminMiddleware, organizersController.updateOrganizer
+    authMiddleware, roleMiddleware, organizersController.updateOrganizer
 )
 
 router.patch(
@@ -34,7 +35,7 @@ router.patch(
 
 router.delete(
     "/:id",
-    authMiddleware, adminMiddleware, organizerMiddleware, organizersController.deleteOrganizer
+    authMiddleware, roleMiddleware, organizersController.deleteOrganizer
 )
 
 export default router;
