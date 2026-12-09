@@ -57,9 +57,10 @@ const updateEvent = async (req, res, next) => {
     }
 }
 
+
 const deleteEvent = async (req, res, next) => {
     try {
-        const event = await eventsService.deleteEvent(req.params.id, req.user)
+        const event = await eventsService.deleteEvent(req.params.id)
 
         res.status(200).json({
             message: "Evento deletado com sucesso",
@@ -69,7 +70,6 @@ const deleteEvent = async (req, res, next) => {
         next(error)
     }
 }
-
 
 export default {
     createEvent,

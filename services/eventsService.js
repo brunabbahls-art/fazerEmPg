@@ -78,8 +78,8 @@ const updateEvent = async (id, data) => {
     return event
 }
 
-const deleteEvent = async (id, user) => {
-    const event = await Event.findById(id)
+const deleteEvent = async (id) => {
+    const event = await Event.findByIdAndDelete(id)
 
     if (!event) {
         const error = new Error("Evento não encontrado")
@@ -87,23 +87,8 @@ const deleteEvent = async (id, user) => {
         throw error
     }
 
-    const isAdmin = user.role === "admin"
-    const isOrganizer = String(event.organizer) === String(user.id)
-
-    if (!isAdmin && !isOrganizer) {
-        const error = new Error(
-            user.role === "organizer"
-                ? "Você só pode excluir eventos criados por você"
-                : "Apenas administradores ou o organizador do evento podem excluí-lo"
-        )
-        error.statusCode = 403
-        throw error
-    }
-
-    await event.deleteOne()
     return event
 }
-
 
 export default {
     createEvent,
